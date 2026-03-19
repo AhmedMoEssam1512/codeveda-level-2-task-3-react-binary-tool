@@ -1,0 +1,391 @@
+/*GLOBAL STYLES*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+/*MAIN APP CONTAINER*/
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/*HEADER*/
+.app-header {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px 20px;
+  text-align: center;
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.app-header {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px 20px;
+  text-align: center;
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/*MAIN CONTENT*/
+.app-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.cards-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+/*TOOL CARDS*/
+.tool-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-width: 280px;
+  max-width: 350px;
+  flex: 1;
+}
+
+.tool-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Calculator Card - Blue Theme */
+.calculator-card {
+  border-top: 5px solid #4facfe;
+}
+
+.calculator-card .card-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.calculator-card h2 {
+  color: #4facfe;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+/* Converter Card - Purple Theme */
+.converter-card {
+  border-top: 5px solid #a18cd1;
+}
+
+.converter-card .card-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.converter-card h2 {
+  color: #a18cd1;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+/*CARD CONTENT*/
+.tool-card p {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.features-list {
+  list-style: none;
+  text-align: left;
+  margin: 20px 0;
+  padding: 0 20px;
+}
+
+.features-list li {
+  color: #555;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+
+.features-list li:last-child {
+  border-bottom: none;
+}
+
+.features-list li::before {
+  content: '✓ ';
+  color: #4facfe;
+  font-weight: bold;
+}
+
+  /* LAUNCH BUTTON*/
+.launch-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.launch-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+/* BACK BUTTON (for tool pages) */
+.back-btn {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 10px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) translateX(-5px);
+}
+
+/* FOOTER */
+.app-footer {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  text-align: center;
+  color: white;
+  font-size: 0.9rem;
+}
+
+/* TOOL CONTAINER (for Calculator/Converter pages) */
+.tool-container {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.tool-container h2 {
+  color: #667eea;
+  margin-bottom: 20px;
+}
+
+  /* FORM ELEMENTS (Converter & Calculator) */
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  color: #555;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.tool-input,
+.tool-select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.tool-input:focus,
+.tool-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.tool-select {
+  background: white;
+  cursor: pointer;
+}
+
+/* Result Box */
+.result-box {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  border: 2px solid #667eea;
+  margin-top: 20px;
+}
+
+.result-box label {
+  display: block;
+  color: #667eea;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.result-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  word-break: break-all;
+}
+
+/* Error Message */
+.error-message {
+  background: #ffe6e6;
+  color: #dc3545;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 0.9rem;
+  border-left: 4px solid #dc3545;
+}
+
+/*CALCULATOR OPERATION BUTTONS*/
+.operation-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.op-btn {
+  width: 60px;
+  height: 60px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border: 2px solid #667eea;
+  background: white;
+  color: #667eea;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.op-btn:hover {
+  background: #f0f0f0;
+  transform: scale(1.1);
+}
+
+.op-btn.active {
+  background: #667eea;
+  color: white;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Clear Button */
+.clear-btn {
+  width: 100%;
+  padding: 12px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.clear-btn:hover {
+  background: #c82333;
+  transform: scale(1.02);
+}
+
+/* Result Box Adjustments */
+.result-box label {
+  display: block;
+  color: #667eea;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.result-box .result-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #333;
+  word-break: break-all;
+  margin-bottom: 15px;
+}
+
+.result-box .result-value:last-child {
+  margin-bottom: 0;
+}
+
+/*RESPONSIVE DESIGN*/
+@media (max-width: 768px) {
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tool-card {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .app-main {
+    padding: 20px 15px;
+  }
+
+  .back-btn {
+  position: static;
+  transform: none;
+  margin-bottom: 15px;
+  }
+
+  .back-btn:hover {
+    transform: translateX(-5px);
+  }
+}
